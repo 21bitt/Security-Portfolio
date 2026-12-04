@@ -43,7 +43,7 @@ flowchart TD
     app["App subnet: the workload subnet sends the storage request"]
     dns["DNS lookup: Azure DNS follows the public name to the privatelink name, and the linked private zone answers with the endpoint private IP"]
     nsg["NSG: the outbound default allows the packet, because the packet stays inside the virtual network"]
-    route["Route table: PE /32 system route outranks the default user-defined route"]
+    route["Route table: PE /32 system route outranks the 0.0.0.0/0 UDR"]
     pe["Private endpoint: the packet arrives on the endpoint network interface in the workload subnet"]
     store["Storage: the account accepts the call on that private path, and public access is off"]
     app --> dns --> nsg --> route --> pe --> store
