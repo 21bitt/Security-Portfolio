@@ -71,7 +71,7 @@ flowchart TD
 
 ## What I learned
 
-The name is resolved first, and the longest prefix is what keeps the firewall off this packet.
+The name is resolved first, and the longest prefix comes first. 
 
 <!--
 **Suggested resume line:** Traced an end-to-end network path in a live Azure environment from workload subnet to a private-endpoint-protected storage account, reading NSG rules, user defined routes, private endpoint configuration and private DNS records with read-only access. Documented why private endpoint system routes bypass a forced-tunnel UDR under longest-prefix matching, and delivered a written explanation to the requesting application team.
