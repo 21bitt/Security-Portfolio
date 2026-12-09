@@ -15,8 +15,8 @@ Contact: freehblee90@gmail.com · https://www.linkedin.com/in/eric-hanbit-lee/
 | 3 | The Privilege Audit | RBAC and least privilege | [write-up](investigations/03-the-privilege-audit.md) |
 | 4 | Spin Up and Lock Down | Compute attack surface | [write-up](investigations/04-spin-up-and-lock-down.md) |
 | 5 | Trace the Traffic | a ticket reply that walks a packet from the workload subnet to a private storage endpoint, and why the firewall never sees it | [write-up](investigations/05-trace-the-traffic.md) |
+| 6 | Follow the Secret | a ticket reply that traces a connection string from Key Vault to the storage account, and the second account left open on the internet | [write-up](investigations/06-follow-the-secret.md) |
 <!--
-| 6 | Bucket Looting | Storage exposure hunting | coming, week 6 |
 | 7 | Find the Anomaly | Log analysis and KQL | coming, week 7 |
 | 8 | Hunt the Threat | SIEM operations (Sentinel) | coming, week 8 |
 | 9 | Score the Tenant | Cloud security posture | coming, week 9 |
