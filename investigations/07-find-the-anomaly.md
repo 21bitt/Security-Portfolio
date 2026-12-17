@@ -90,7 +90,13 @@ xychart-beta
 *Workbooks.*
 
 <!--
-**Suggested resume line:** Hunted a misbehaving account with KQL in a lab Log Analytics workspace, with Reader on rg-madhat-lab-chap7 and Log Analytics Reader on the workspace. The timeline was a run of sign-in failures and then one success. A deleted diagnostic setting had stopped the storage logs on stmadhatlabchap7, and alert rule alert-failed-signins was tuned past the burst.
+**Suggested resume line:** Hunted a simulated account compromise in a live Azure Log Analytics workspace using KQL, reconstructing a brute-force sign-in timeline from seven days of authentication logs. Identified two detection gaps: a storage resource whose diagnostic logging had been disabled (MITRE ATT&CK T1562.008) and an alert rule whose threshold was tuned above the attack volume, then recommended re-enabling logging with a delete-alert, retuning the threshold, and a backup detection workbook.
 
-**Interview line:** This is the "walk me through a suspicious account" story. The funnel, out loud: wide search, count by account, one timeline, then why no page fired.
+**Interview stories:**
+- Walk me through how you would investigate a suspicious sign-in. Orient, count and sort failures, pull the account timeline, read the pattern.
+- An alert never fired but the activity clearly happened. What do you check? Whether the data was even collected, then whether the rule's logic and threshold could ever match reality. Both failures showed up in one lab.
+- Your KQL is correct but it returns nothing. What happened? Resource logs are opt-in, so check the diagnostic setting before you doubt the query. If a setting existed and was deleted, the activity log still recorded who did it.
+- How do you cut alert noise without creating a blind spot? Narrow the rule's scope before you raise its threshold, then check what the threshold now hides.
+- What is the difference between a metric alert and a log search alert? Metric alerts are fast numeric thresholds on platform metrics. Log search alerts run a KQL query on a schedule, so anything you can query, you can alert on.
+- What is KQL and have you used it? Yes, to hunt a real pattern, not just to run a sample.
 -->
