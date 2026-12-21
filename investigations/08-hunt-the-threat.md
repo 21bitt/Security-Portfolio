@@ -195,3 +195,13 @@ Microsoft's public reporting describes Solorigate as a supply-chain compromise i
 **Incident automation.** I would add an automation rule that assigns these incidents, enriches the entities, and opens the containment tasks. For the sign-in incident, that means tagging the successful account and creating the review of post-sign-in activity. For the beacon incident, that means attaching the host and domain, starting isolation and domain-block tasks, and escalating to incident response. The analyst still makes the call. The queue stops waiting on manual assignment and copy-paste.
 
 **Detection coverage.** I would map both rules to the ATT&CK IDs above, confirm entity mapping for IP address, account, host, and domain, and run coverage analysis against DNS command-and-control and disabled-account probing. That shows whether a missing DNS source, or a sign-in rule that only watches disabled accounts, would leave the successful real-account sign-in or the extra infected hosts unseen.
+
+INTERVIEW PREP
+
+Be ready to explain this project without your notes. Practice these out loud, to a family member, a friend, an LLM (yes they have voice to text), etc. using your actual investigation:
+
+1. How do you investigate and classify an incident in Microsoft Sentinel?
+2. What is the difference between threat hunting and automated detection?
+3. How can missing or poorly normalized log data affect security monitoring?
+4. How do you decide which incident deserves immediate escalation?
+5. What is the difference between an alert and an incident? This one is specific to Defender/Sentinel.
