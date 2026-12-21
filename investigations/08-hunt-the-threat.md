@@ -52,8 +52,7 @@ I confirmed the successes on their own:
 
 ```kusto
 SigninLogs_CL
-| where TimeGenerated >= date(180d)
-| where IPAddress == "<source IP>" and ResultType == 0
+| where IPAddress == "<source IP>" and TimeGenerated >= date(180d) and ResultType == 0
 | project TimeGenerated, UserPrincipalName_s, ResultType
 | sort by TimeGenerated asc
 ```
