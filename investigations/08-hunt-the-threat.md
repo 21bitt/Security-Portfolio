@@ -196,6 +196,7 @@ Microsoft's public reporting describes Solorigate as a supply-chain compromise i
 
 **Detection coverage.** I would map both rules to the ATT&CK IDs above, confirm entity mapping for IP address, account, host, and domain, and run coverage analysis against DNS command-and-control and disabled-account probing. That shows whether a missing DNS source, or a sign-in rule that only watches disabled accounts, would leave the successful real-account sign-in or the extra infected hosts unseen.
 
+<!--
 INTERVIEW PREP
 
 Be ready to explain this project without your notes. Practice these out loud, to a family member, a friend, an LLM (yes they have voice to text), etc. using your actual investigation:
@@ -209,3 +210,4 @@ Be ready to explain this project without your notes. Practice these out loud, to
 WHAT THIS PROVES TO AN EMPLOYER
 
 You can investigate incidents in a SIEM, pivot into raw security data, evaluate threats, document what you found, and recommend a response. More importantly, you understand that detecting suspicious activity only matters if someone can investigate it, judge how serious it is, and say clearly what needs to happen next.
+-->
