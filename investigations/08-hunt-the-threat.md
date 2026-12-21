@@ -29,6 +29,10 @@ Sentinel opened an incident because a source address was attempting sign-ins to 
 
 I opened the incident titled "Sign-ins from IPs that attempt sign-ins to disabled accounts" and read the entities. One source IP was doing the probing. The address itself stays out of this report.
 
+![Incidents.](images/08-signin-incident.png)
+
+*Incidents.*
+
 I then hunted that address in `SigninLogs_CL`, the custom sign-in table in this workspace. KQL is the query language. I grouped successes and failures by account:
 
 ```kusto
@@ -38,6 +42,10 @@ SigninLogs_CL
 | summarize Successes = countif(ResultType == 0), Failures = countif(ResultType != 0) by UserPrincipalName_s
 | sort by Successes desc
 ```
+
+![Advanced hunting.](images/08-failure-counts.png)
+
+*Advanced hunting.*
 
 That pivot is the comparison the incident needs. Failures on disabled accounts show the probing. A success on a real account shows the probing found a working sign-in. The result was failures on disabled accounts, and success against exactly one real user.
 
@@ -50,6 +58,10 @@ SigninLogs_CL
 | project TimeGenerated, UserPrincipalName_s, ResultType
 | sort by TimeGenerated asc
 ```
+
+![Advanced hunting.](images/08-success-signins.png)
+
+*Advanced hunting.*
 
 Every success resolved to one user principal name. That account is the one to worry about. The name stays out of this report. I did not pull post-sign-in activity in this hunt, so I am not claiming what the account did after the successful sign-in.
 
@@ -94,7 +106,19 @@ Sentinel opened an incident titled Solorigate Network Beacon after an analytics 
 
 I opened the incident and read the rule. The behavior that made it fire was a host looking up a known Solorigate command-and-control domain in DNS. The domain value stays out of this report.
 
+![Incidents.](images/08-solorigate-incident.png)
+
+*Incidents.*
+
 I ran the hunting query "Solorigate Inventory check" from the Hunting blade. It looks for the malicious DLL and the Solorigate named pipe. Beyond the first host on the incident, it turned up more infected machines. That hunt is what established scope. The total host count stays out of this report.
+
+![Hunting.](images/08-hunting-query.png)
+
+*Hunting.*
+
+![Advanced hunting.](images/08-hunt-results.png)
+
+*Advanced hunting.*
 
 I also opened the alert's raw events and the schema view. The beacon lived in DNS traffic. The custom table those DNS logs landed in stays out of this report. Seeing the raw events confirmed the alert was sitting on collected DNS data, which is the check to make when a hunt comes back empty.
 
@@ -117,6 +141,10 @@ Follow-up:
 This section is for incident 2 only.
 
 The relevant logs came from DNS traffic: hosts looking up names, including the command-and-control domain. In this workspace those DNS logs were ingested into a custom log table. The table name stays out of this public report.
+
+![Incidents.](images/08-solorigate-evidence.png)
+
+*Incidents.*
 
 ASIM, the Advanced Security Information Model, normalized that DNS telemetry into a common schema. Vendors name DNS fields differently. After normalization, one analytics rule can read the same fields no matter which DNS source produced the row. That is how one rule caught the beacon.
 
