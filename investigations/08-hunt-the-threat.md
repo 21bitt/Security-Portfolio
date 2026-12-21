@@ -205,3 +205,7 @@ Be ready to explain this project without your notes. Practice these out loud, to
 3. How can missing or poorly normalized log data affect security monitoring?
 4. How do you decide which incident deserves immediate escalation?
 5. What is the difference between an alert and an incident? This one is specific to Defender/Sentinel.
+
+WHAT THIS PROVES TO AN EMPLOYER
+
+You can investigate incidents in a SIEM, pivot into raw security data, evaluate threats, document what you found, and recommend a response. More importantly, you understand that detecting suspicious activity only matters if someone can investigate it, judge how serious it is, and say clearly what needs to happen next.
