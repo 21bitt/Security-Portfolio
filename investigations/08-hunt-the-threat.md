@@ -37,8 +37,7 @@ I then hunted that address in `SigninLogs_CL`, the custom sign-in table in this 
 
 ```kusto
 SigninLogs_CL
-| where TimeGenerated >= date(180d)
-| where IPAddress == "<source IP>"
+| where IPAddress == "<source IP>" and TimeGenerated >= date(180d)
 | summarize Successes = countif(ResultType == 0), Failures = countif(ResultType != 0) by UserPrincipalName_s
 | sort by Successes desc
 ```
