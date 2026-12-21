@@ -33,6 +33,7 @@ I then hunted that address in `SigninLogs_CL`, the custom sign-in table in this 
 
 ```kusto
 SigninLogs_CL
+| where TimeGenerated >= date(180d)
 | where IPAddress == "<source IP>"
 | summarize Successes = countif(ResultType == 0), Failures = countif(ResultType != 0) by UserPrincipalName_s
 | sort by Successes desc
@@ -44,6 +45,7 @@ I confirmed the successes on their own:
 
 ```kusto
 SigninLogs_CL
+| where TimeGenerated >= date(180d)
 | where IPAddress == "<source IP>" and ResultType == 0
 | project TimeGenerated, UserPrincipalName_s, ResultType
 | sort by TimeGenerated asc
